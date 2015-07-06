@@ -73,15 +73,25 @@
 
 ### $save()
 
-> Used to create a new resource instance on server.
+> Used to create a new resource instance on server or updates existing one.
 
 #### Examples
 
+
+    // If instance doesn't have ID assigned, it will get created
     var instance = new Resource({ a: 5, b: 10 })
     // POST http://www.someapi.com/api/examples
     // { "a": 5, "b": 10 }
     instance.$save().then(function (resourceInstance) {
         console.log('A new example #' + instance.id + ' was created');
+    });
+
+    // If it has an id, it will be updated
+    Resource.get(10).then(function (instance) {
+        // PATCH http://www.someapi.com/api/examples/10
+        // { "id": 10, "name": 'New name' }
+        instance.name = 'New name';
+        instance.$save();
     });
 
 ### $attrs([attrs])
