@@ -36,3 +36,7 @@ Now let's imagine you want to get joined lengths of title and content of an arti
     });
 
 > Have in mind that all methods/properties attached to Resource prototype should be prefixed with a `$`. This prevents serialization/deserialization issues as properties that start with `$` are simply skipped.
+
+### Plugins
+
+If you want to add general functionality to multiple Resources, you can create a [Plugin](https://github.com/igorpan/rest-in-peace/wiki/Plugins). It's nothing more than wrapping your code in a simple function which will get called for each resource that includes it, check them out!
