@@ -22,11 +22,13 @@ var ArticleModel = resource({
     url: '/api/articles',
     plugins: [ConsoleLogger]
 });
+ArticleModel.singularName = 'Article';
 
 var CategoryModel = resource({
     url: '/api/categories',
     plugins: [ConsoleLogger]
 });
+CategoryModel.singularName = 'Category';
 
 var CarModel = resource({
     url: '/api/cars'
