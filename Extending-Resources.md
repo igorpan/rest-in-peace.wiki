@@ -12,7 +12,7 @@ Let's see how we can add that functionality to our `Article` resource:
     });
 
     ArticleModel.count = function () {
-        return ArticleModel.httpClient.request('GET', this.url() + '/count');
+        return ArticleModel.request('GET', this.url() + '/count');
     };
 
     ArticleModel.count().then(function (response) {
